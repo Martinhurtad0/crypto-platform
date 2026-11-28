@@ -18,6 +18,7 @@ public class Blockchain {
         createGenesisBlock();
     }
 
+    //Crea el primer bloque
     private void createGenesisBlock() {
         Block genesisBlock = new Block(
                 0,
@@ -27,6 +28,8 @@ public class Blockchain {
 
         chain.add(genesisBlock);
     }
+
+    //	Registra transacciones pendientes
 
     public void addTransaction(Transaction transaction) {
 
@@ -60,7 +63,7 @@ public class Blockchain {
 
         pendingTransactions.add(transaction);
     }
-
+    //Agrupa transacciones y crea un bloque
     public Block minePendingTransactions() {
 
         if (pendingTransactions.isEmpty()) {
